@@ -2833,7 +2833,7 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
             ['Phim lẻ', { type: 'single' }],
             ['Phim Hàn Quốc', { country: 'han-quoc' }],
             ['Phim Âu Mỹ', { country: 'au-my' }],
-            ['Phim mới cập nhật', {}],
+            ['Top 10 xem nhiều', { sort: 'view' }],
             ['Hoạt hình', { type: 'hoathinh' }]
         ];
         const KEY = 'home_central_v2_' + JSON.stringify(rows);
@@ -3060,7 +3060,7 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
  <p class="dt-desc" id="desc">${esc(plain(m.content) || 'Chưa có mô tả.')}</p><button class="more-btn" id="descBtn">Xem thêm</button>
  ${cast.length ? `<h2>Diễn viên</h2><div class="cast">${cast.map(x => `<div><i>${esc(x.charAt(0))}</i>${esc(x)}</div>`).join('')}</div>` : ''}
  <h2>Đề xuất cho bạn</h2><div class="rec" id="recGrid">Đang tải...</div><div id="reacts"></div><h2>Bình luận</h2><div id="comments"></div></div>
- <aside class="w-top"><h2>Phim mới cập nhật</h2><div id="topList">Đang tải...</div></aside></div>`;
+ <aside class="w-top"><h2>Top 10 xem nhiều</h2><div id="topList">Đang tải...</div></aside></div>`;
             const isFav = () => load('fav').some(x => x.slug === s), paint = () => $('#favBtn').innerHTML = isFav() ? '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20C6 16.500 3 13.500 3 9.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1M14 17l2.500 2.500L21 15"></path></svg> Đã lưu' : '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20C6 16.500 3 13.500 3 9.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1M17.500 13v7M14 16.500h7"></path></svg> Xem sau';
             paint();
             $('#favBtn').onclick = () => {
@@ -3131,7 +3131,7 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
             reactions(s);
             loadComments(s, name(m));
             get('list', Object.assign({ fields: 'lite', limit: 13 }, m.type ? { type: m.type } : {})).then(r => $('#recGrid').innerHTML = r.data.filter(x => x.slug !== s).slice(0, 12).map(x => card(x)).join('')).catch(() => $('#recGrid').textContent = 'Không tải được đề xuất.');
-            get('list', { limit: 10 }).then(r => $('#topList').innerHTML = r.data.slice(0, 10).map((x, i) => `<a class="top-item" href="?xem=${encodeURIComponent(x.slug || '')}"><b>${i + 1}</b><img loading="lazy" src="${esc(img(x))}" alt=""/><div>${esc(name(x))}<small>${esc([x.quality, x.year].filter(Boolean).join(' - '))}</small></div></a>`).join('')).catch(() => $('#topList').textContent = 'Không tải được.');
+            get('list', { fields: 'lite', sort: 'view', limit: 10 }).then(r => $('#topList').innerHTML = r.data.slice(0, 10).map((x, i) => `<a class="top-item" href="?xem=${encodeURIComponent(x.slug || '')}"><b>${i + 1}</b><img loading="lazy" src="${esc(img(x))}" alt=""/><div>${esc(name(x))}<small>${esc([x.quality, x.year].filter(Boolean).join(' - '))}</small></div></a>`).join('')).catch(() => $('#topList').textContent = 'Không tải được.');
         }
         catch (e) {
             $('#detailRoot').innerHTML = `<div class="wrap"><div class="notice">Không xem được phim: ${esc(e.message)}</div></div>`;
