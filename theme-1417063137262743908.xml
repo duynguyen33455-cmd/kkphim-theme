@@ -2588,46 +2588,60 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
 <script type='text/javascript'>//<![CDATA[
 (function () {
     'use strict';
-    // KKPHIM CENTRAL Cloudflare API
-    const API = 'https://kkphim-central-api.duynguyen33455.workers.dev';
+    // Dán link Cloudflare Worker vào giữa hai dấu nháy. Để trống thì gọi thẳng Apps Script.
+    const WORKER = 'https://phim-api.duynguyen33455.workers.dev/';
+    const API = WORKER || 'https://script.google.com/macros/s/AKfycbxpwKU-D-9hdgBRXCTKcsjQKzpTiznJCM96Nyco2D1xhrkZf8Z1VMNIIsAYlbyt5bmi/exec', SITE = 'site_6ed19eea04464098afa1d21538bafa5f';
     const $ = s => document.querySelector(s);
     let movies = [], heroIndex = 0, heroTimer = null;
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const slug = () => new URLSearchParams(location.search).get('xem');
 
     function apiUrl(action, extra = {}) {
-        const path = action === 'detail' ? '/api/movie' : '/api/movies';
-        const u = new URL(path, API);
-        Object.entries(extra || {}).forEach(([key, value]) => {
-            if (value === undefined || value === null || value === '' ||
-                ['fields', 'sort', 'chieurap', 'site_id'].includes(key))
-                return;
-            u.searchParams.set(key === 'keyword' ? 'q' : key, String(value));
-        });
+        const u = new URL(API);
+        u.searchParams.set('api', '1');
+        u.searchParams.set('action', action);
+        u.searchParams.set('site_id', SITE);
+        Object.entries(extra).forEach(([k, v]) => u.searchParams.set(k, v));
         return u.toString();
     }
 
+    function jsonp(url) {
+        return new Promise((resolve, reject) => {
+            const cb = 'kkp_' + Math.random().toString(36).slice(2);
+            const sc = document.createElement('script');
+            let done = false;
+            const timer = setTimeout(() => finish(new Error('API timeout')), 15000);
+
+            function finish(err, data) {
+                if (done)
+                    return;
+                done = true;
+                clearTimeout(timer);
+                delete window[cb];
+                sc.remove();
+                err ? reject(err) : resolve(data);
+            }
+            window[cb] = d => finish(null, d);
+            sc.onerror = () => finish(new Error('Không tải được API'));
+            sc.src = url + '&callback=' + cb;
+            document.head.appendChild(sc);
+        });
+    }
+
     async function request(action, extra = {}) {
-        const url = action === 'home' ? new URL('/api/home', API).toString() : apiUrl(action, extra);
-        const response = await fetch(url, { method: 'GET', cache: 'no-store' });
-        if (!response.ok)
-            throw Error('API HTTP ' + response.status);
-        const raw = await response.json();
-        if (!raw || raw.success === false)
-            throw Error(raw && raw.error || 'API trả về lỗi');
-        if (action === 'home')
-            return raw;
-        if (action === 'detail') {
-            const movie = raw.movie || {};
-            const episodes = (movie.episodes || []).flatMap(server =>
-                (server.server_data || []).map(ep => Object.assign({}, ep, {
-                    server_name: server.server_name || 'Máy chủ 1',
-                    language: server.server_name || ''
-                }))
-            );
-            return { success: true, data: { movie, episodes } };
+        const url = apiUrl(action, extra);
+        try {
+            const r = await fetch(url, { method: 'GET', cache: 'no-store' });
+            if (!r.ok)
+                throw Error('HTTP ' + r.status);
+            const d = await r.json();
+            if (d && typeof d === 'object')
+                return d;
+            throw Error('JSON không hợp lệ');
         }
-        return Object.assign({}, raw, { data: Array.isArray(raw.data) ? raw.data : [] });
+        catch (e) {
+            return await jsonp(url);
+        }
     }
 
     function listFrom(d) {
@@ -2825,58 +2839,53 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
     }
 
     async function loadHome() {
-        // Các nhóm phim có dữ liệu thật từ KKPHIM CENTRAL API.
-        // API hiện chưa cung cấp xếp hạng lượt xem hoặc trạng thái chiếu rạp.
+        // Các hàng phim ở trang chủ. Giữ nguyên vị trí 2 hàng đầu (banner và Top 10).
         const rows = [
             ['Phim Trung Quốc', { country: 'trung-quoc' }],
+            ['Top 10 xem nhiều', { sort: 'view' }],
+            ['Đang chiếu rạp', { chieurap: 1 }],
             ['Phim bộ', { type: 'series' }],
             ['Phim lẻ', { type: 'single' }],
             ['Phim Hàn Quốc', { country: 'han-quoc' }],
             ['Phim Âu Mỹ', { country: 'au-my' }],
-            ['Top 10 xem nhiều', { sort: 'view' }],
-            ['Hoạt hình', { type: 'hoathinh' }]
+            ['Phim mới cập nhật', {}],
+            ['Hoạt hình', { type: 'hoathinh' }],
+            
         ];
-        const KEY = 'home_central_v2_' + JSON.stringify(rows);
+        const KEY = 'home_v1_' + JSON.stringify(rows);
         let shown = '';
         const render = lists => {
             const json = JSON.stringify(lists);
             if (json === shown)
                 return;
-            if (!lists[5] || !lists[5].length)
-                throw Error('Kho phim trung tâm hiện chưa có phim.');
+            if (!lists[0] || !lists[0].length)
+                throw Error('Website này chưa có phim.');
             shown = json;
-            slides = lists[5].slice(0, 6);
+            slides = lists[0].slice(0, 6);
             show(0);
-            $('#homeSections').innerHTML = rows.map((r, i) => section(r[0], lists[i] || [], 'sec' + i, false)).join('');
+            $('#homeSections').innerHTML = rows.map((r, i) => section(r[0], lists[i], 'sec' + i, i === 1)).join('');
             $('#homeSections').insertAdjacentHTML('afterbegin', section('Tiếp tục xem', load('history'), 'cont'));
             save(KEY, lists);
         };
         try {
+            // Hiện ngay dữ liệu lần trước, sau đó mới tải bản mới.
             const old = load(KEY);
             if (old.length)
                 render(old);
-            const home = await request('home');
-            const data = home.data || {};
-            const countries = await Promise.all([
-                get('list', { country: 'trung-quoc', limit: 18 }).then(x => x.data),
-                get('list', { country: 'han-quoc', limit: 18 }).then(x => x.data),
-                get('list', { country: 'au-my', limit: 18 }).then(x => x.data)
-            ]);
-            const lists = [
-                countries[0] || [],
-                data.series || [],
-                data.single || [],
-                countries[1] || [],
-                countries[2] || [],
-                data.new_movies || [],
-                data.anime || []
-            ];
+            let lists;
+            try {
+                lists = (await get('bundle', { q: JSON.stringify(rows.map(r => r[1])) })).data;
+            }
+            catch (e) {
+                // API chưa cập nhật: tải từng hàng như cũ.
+                lists = await Promise.all(rows.map((r, i) => get('list', Object.assign({ limit: 18 }, i ? { fields: 'lite' } : {}, r[1])).then(d => d.data).catch(err => { if (!i) throw err; return []; })));
+            }
             render(lists);
         }
         catch (e) {
             if (shown)
                 return;
-            $('#heroCopy').innerHTML = '<div class="notice">Không tải được phim: ' + esc(e.message) + '</div>';
+            $('#heroCopy').innerHTML = `<div class="notice">Không tải được phim: ${esc(e.message)}</div>`;
             $('#homeSections').innerHTML = '';
         }
     }
@@ -3202,7 +3211,7 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
             show(Number(d.dataset.slide));
     });
     const INFO = { about: ['Về chúng tôi', 'NguonPhimChill là trang tổng hợp phim, giúp bạn tìm và theo dõi phim bộ, phim lẻ và hoạt hình.'],
-        privacy: ['Chính sách bảo mật', 'Lịch sử xem, phim xem sau, biểu cảm và cài đặt giao diện được lưu trên trình duyệt của bạn. Bạn có thể xóa chúng bằng cách xóa dữ liệu trình duyệt. Trang tải dữ liệu phim qua Cloudflare Worker và phát video bằng trình phát của bên thứ ba; các dịch vụ này, cùng Blogger và Disqus (nếu được bật), có thể thu thập dữ liệu theo chính sách riêng của họ.'],
+        privacy: ['Chính sách bảo mật', 'Lịch sử xem, phim xem sau, biểu cảm và cài đặt giao diện được lưu trên trình duyệt của bạn. Bạn có thể xóa chúng bằng cách xóa dữ liệu trình duyệt. Trang tải dữ liệu phim qua Google Apps Script và phát video bằng trình phát của bên thứ ba; các dịch vụ này, cùng Blogger và Disqus (nếu được bật), có thể thu thập dữ liệu theo chính sách riêng của họ.'],
         disclaimer: ['Tuyên bố miễn trách nhiệm', 'Video được phát từ nguồn của bên thứ ba. Chủ sở hữu bản quyền muốn yêu cầu gỡ nội dung vui lòng liên hệ quản trị viên, chúng tôi sẽ xem xét và xử lý.'] };
     $('#topBtn').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
     // Dán link tải ứng dụng (APK hoặc cửa hàng) vào giữa hai dấu nháy
