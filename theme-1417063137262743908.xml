@@ -2602,10 +2602,7 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
         const params = { ...extra };
         if (params.keyword && !params.q) params.q = params.keyword;
         delete params.keyword;
-        // Các tham số giao diện cũ không có trường tương ứng trong API trung tâm.
-        delete params.fields;
-        delete params.sort;
-        delete params.chieurap;
+        // Chỉ bỏ tham số trình bày; giữ bộ lọc sort/chieurap mà API trung tâm hỗ trợ.
         Object.entries(params).forEach(([k, v]) => {
             if (v !== undefined && v !== null && v !== '') u.searchParams.set(k, String(v));
         });
