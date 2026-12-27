@@ -2588,72 +2588,59 @@ h1,h2,h3,.brand,.section-title,.movie-title,.rank {
 <script type='text/javascript'>//<![CDATA[
 (function () {
     'use strict';
-    // Dán link Cloudflare Worker vào giữa hai dấu nháy. Để trống thì gọi thẳng Apps Script.
-    const WORKER = 'https://phim-api.duynguyen33455.workers.dev/';
-    const API = WORKER || 'https://script.google.com/macros/s/AKfycbxpwKU-D-9hdgBRXCTKcsjQKzpTiznJCM96Nyco2D1xhrkZf8Z1VMNIIsAYlbyt5bmi/exec', SITE = 'site_6ed19eea04464098afa1d21538bafa5f';
+    // API adapter: chỉ thay nguồn dữ liệu, giữ nguyên toàn bộ giao diện.
+    const API = 'https://kkphim-central-api.duynguyen33455.workers.dev';
     const $ = s => document.querySelector(s);
     let movies = [], heroIndex = 0, heroTimer = null;
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const slug = () => new URLSearchParams(location.search).get('xem');
 
     function apiUrl(action, extra = {}) {
-        const u = new URL(API);
-        u.searchParams.set('api', '1');
-        u.searchParams.set('action', action);
-        u.searchParams.set('site_id', SITE);
-        Object.entries(extra).forEach(([k, v]) => u.searchParams.set(k, v));
-        return u.toString();
-    }
-
-    function jsonp(url) {
-        return new Promise((resolve, reject) => {
-            const cb = 'kkp_' + Math.random().toString(36).slice(2);
-            const sc = document.createElement('script');
-            let done = false;
-            const timer = setTimeout(() => finish(new Error('API timeout')), 15000);
-
-            function finish(err, data) {
-                if (done)
-                    return;
-                done = true;
-                clearTimeout(timer);
-                delete window[cb];
-                sc.remove();
-                err ? reject(err) : resolve(data);
-            }
-            window[cb] = d => finish(null, d);
-            sc.onerror = () => finish(new Error('Không tải được API'));
-            sc.src = url + '&callback=' + cb;
-            document.head.appendChild(sc);
+        if (action === 'bundle') throw Error('Bundle chưa có trên API; dùng truy vấn từng danh sách.');
+        const detail = action === 'detail';
+        const u = new URL(detail ? '/api/movie' : '/api/movies', API);
+        const params = { ...extra };
+        if (params.keyword && !params.q) params.q = params.keyword;
+        delete params.keyword;
+        // Các tham số giao diện cũ không có trường tương ứng trong API trung tâm.
+        delete params.fields;
+        delete params.sort;
+        delete params.chieurap;
+        Object.entries(params).forEach(([k, v]) => {
+            if (v !== undefined && v !== null && v !== '') u.searchParams.set(k, String(v));
         });
+        return u.toString();
     }
 
     async function request(action, extra = {}) {
         const url = apiUrl(action, extra);
-        try {
-            const r = await fetch(url, { method: 'GET', cache: 'no-store' });
-            if (!r.ok)
-                throw Error('HTTP ' + r.status);
-            const d = await r.json();
-            if (d && typeof d === 'object')
-                return d;
-            throw Error('JSON không hợp lệ');
+        const r = await fetch(url, { method: 'GET', cache: 'no-store', headers: { accept: 'application/json' } });
+        if (!r.ok) throw Error('API HTTP ' + r.status);
+        const d = await r.json();
+        if (!d || typeof d !== 'object') throw Error('API trả về JSON không hợp lệ');
+        if (action === 'detail') {
+            if (!d.success || !d.movie) return { success: false, error: d.error || 'Không tìm thấy phim' };
+            const m = d.movie;
+            const episodes = [];
+            (Array.isArray(m.episodes) ? m.episodes : []).forEach(server => {
+                (Array.isArray(server.server_data) ? server.server_data : []).forEach(ep => {
+                    episodes.push({
+                        server_name: server.server_name || 'Máy chủ 1',
+                        language: ep.language || '',
+                        episode_name: ep.name || ep.episode_name || '',
+                        link_embed: ep.link_embed || '',
+                        link_m3u8: ep.link_m3u8 || ''
+                    });
+                });
+            });
+            return { success: true, data: { movie: m, episodes } };
         }
-        catch (e) {
-            return await jsonp(url);
-        }
-    }
-
-    function listFrom(d) {
-        if (Array.isArray(d))
-            return d;
-        if (Array.isArray(d?.data))
-            return d.data;
-        if (Array.isArray(d?.data?.movies))
-            return d.data.movies;
-        if (Array.isArray(d?.movies))
-            return d.movies;
-        return [];
+        if (action === 'bundle') throw Error('Bundle chưa được hỗ trợ');
+        return {
+            success: d.success !== false,
+            data: Array.isArray(d.data) ? d.data : [],
+            pagination: d.pagination || { page: 1, limit: 24, total: 0, total_pages: 0 }
+        };
     }
 
     function img(m) {
