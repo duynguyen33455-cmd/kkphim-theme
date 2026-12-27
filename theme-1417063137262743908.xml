@@ -1,0 +1,3262 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='2.0.0' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width,initial-scale=1,viewport-fit=cover' name='viewport'/>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:blog.pageTitle/></title>
+  <link href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+  <b:skin><![CDATA[
+/* Giao diện. Quy tắc viết sau sẽ đè quy tắc viết trước, nên muốn sửa thì thêm vào cuối. */
+:root {
+  --bg:#090a0d;
+  --panel:#111318;
+  --panel2:#181b22;
+  --red:#e50914;
+  --red2:#ff2934;
+  --text:#f5f5f5;
+  --muted:#9da3ad;
+  --line:#252932;
+  --max:1440px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.55 Inter,Roboto,Arial,sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.wrap {
+  width:min(var(--max),calc(100% - 48px));
+  margin:auto;
+}
+
+.topbar {
+  height:76px;
+  display:flex;
+  align-items:center;
+  gap:34px;
+  position:relative;
+  z-index:20;
+  background:#090a0df2;
+  border-bottom:1px solid #ffffff0d;
+}
+
+.brand {
+  font-size:27px;
+  font-weight:950;
+  letter-spacing:-1.3px;
+  white-space:nowrap;
+}
+
+.brand em {
+  font-style:normal;
+  color:var(--red);
+}
+
+.nav {
+  display:flex;
+  gap:24px;
+  align-items:center;
+  color:#ddd;
+  font-weight:650;
+}
+
+.nav a:hover,.nav a.on {
+  color:var(--red2);
+}
+
+.searchbox {
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  background:#171a20;
+  border:1px solid #2a2e37;
+  border-radius:7px;
+  padding:0 12px;
+  width:250px;
+}
+
+.searchbox input {
+  width:100%;
+  height:39px;
+  background:none;
+  border:0;
+  outline:0;
+  color:white;
+}
+
+.searchbox button {
+  border:0;
+  background:none;
+  color:#ddd;
+  font-size:18px;
+}
+
+.mobile-menu {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:24px;
+}
+
+.hero {
+  height:570px;
+  position:relative;
+  overflow:hidden;
+  background:#101116;
+}
+
+.hero-bg {
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center 25%;
+  opacity:.42;
+  filter:blur(1px);
+  transform:scale(1.04);
+}
+
+.hero:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#090a0d 0%,#090a0ddd 34%,#090a0d55 72%,#090a0d88),linear-gradient(0deg,#090a0d 0%,transparent 52%,#090a0d66);
+}
+
+.hero-inner {
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  align-items:center;
+}
+
+.hero-copy {
+  max-width:660px;
+  padding:35px 0;
+}
+
+.eyebrow {
+  color:var(--red2);
+  font-weight:850;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-size:clamp(34px,5vw,62px);
+  line-height:1.08;
+  margin:15px 0;
+  font-weight:950;
+  letter-spacing:-1.6px;
+}
+
+.meta {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  color:#ddd;
+  margin:16px 0;
+}
+
+.meta span {
+  padding:4px 9px;
+  background:#ffffff14;
+  border:1px solid #ffffff20;
+  border-radius:4px;
+}
+
+.hero-desc {
+  color:#c5c8ce;
+  font-size:15px;
+  line-height:1.8;
+  max-width:600px;
+  display:-webkit-box;
+  -webkit-line-clamp:4;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  margin-top:25px;
+}
+
+.btn {
+  border:0;
+  border-radius:5px;
+  padding:12px 21px;
+  font-weight:800;
+  background:var(--red);
+  color:#fff;
+}
+
+.btn.secondary {
+  background:#ffffff20;
+  border:1px solid #ffffff35;
+}
+
+.btn:hover {
+  filter:brightness(1.15);
+}
+
+.hero-dots {
+  display:flex;
+  gap:7px;
+  margin-top:26px;
+}
+
+.hero-dots i {
+  width:22px;
+  height:4px;
+  border-radius:4px;
+  background:#777;
+}
+
+.hero-dots i:first-child {
+  background:var(--red);
+}
+
+main {
+  padding:20px 0 60px;
+}
+
+.section {
+  margin:28px 0 38px;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:17px;
+}
+
+.section-title {
+  font-size:21px;
+  line-height:1.2;
+  font-weight:900;
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.section-title:before {
+  content:'';
+  width:4px;
+  height:23px;
+  background:var(--red);
+  border-radius:2px;
+}
+
+.section-controls {
+  display:flex;
+  gap:8px;
+}
+
+.arrow {
+  width:32px;
+  height:32px;
+  border-radius:4px;
+  background:#171a20;
+  border:1px solid #30343d;
+  color:#eee;
+  font-size:19px;
+}
+
+.arrow:hover {
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.movie-track {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 100px)/6);
+  gap:20px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+  padding:2px 1px 10px;
+}
+
+.movie-track::-webkit-scrollbar {
+  display:none;
+}
+
+.movie {
+  min-width:0;
+  scroll-snap-align:start;
+  position:relative;
+}
+
+.poster {
+  position:relative;
+  aspect-ratio:2/3;
+  background:#1a1d24;
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.poster img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .35s;
+}
+
+.movie:hover .poster img {
+  transform:scale(1.06);
+}
+
+.quality {
+  position:absolute;
+  left:8px;
+  top:8px;
+  background:var(--red);
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+  padding:3px 6px;
+  border-radius:3px;
+}
+
+.episode-tag {
+  position:absolute;
+  right:7px;
+  bottom:7px;
+  background:#08090dcc;
+  color:#fff;
+  padding:4px 7px;
+  border-radius:3px;
+  font-size:10px;
+}
+
+.movie-title {
+  font-size:14px;
+  font-weight:800;
+  line-height:1.35;
+  margin:9px 0 3px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.movie-sub {
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.empty {
+  color:var(--muted);
+  padding:20px;
+  background:var(--panel);
+  border-radius:6px;
+}
+
+.page {
+  min-height:55vh;
+}
+
+.detail {
+  padding:50px 0 30px;
+  position:relative;
+}
+
+.detail-backdrop {
+  position:absolute;
+  inset:0 0 auto;
+  height:430px;
+  background-size:cover;
+  background-position:center 25%;
+  opacity:.2;
+  mask-image:linear-gradient(#000,transparent);
+}
+
+.detail-grid {
+  position:relative;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:35px;
+}
+
+.detail-poster {
+  width:100%;
+  border-radius:7px;
+  box-shadow:0 15px 40px #0008;
+}
+
+.detail h1 {
+  font-size:38px;
+  line-height:1.15;
+  margin:8px 0;
+}
+
+.detail-content {
+  color:#c7cbd2;
+  line-height:1.8;
+  max-width:900px;
+}
+
+.episode-area {
+  margin:30px 0;
+}
+
+.episode-area h2 {
+  font-size:21px;
+}
+
+.server-name {
+  color:var(--red2);
+  font-weight:800;
+  margin:14px 0;
+}
+
+.episodes {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.ep {
+  background:#1a1d24;
+  border:1px solid #30343d;
+  color:white;
+  border-radius:4px;
+  padding:9px 13px;
+}
+
+.ep.active,.ep:hover {
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.player {
+  background:#000;
+  aspect-ratio:16/9;
+  width:100%;
+  max-height:720px;
+}
+
+.player iframe {
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.listing-head {
+  padding:38px 0 20px;
+}
+
+.listing-grid {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:24px 18px;
+}
+
+.footer {
+  border-top:1px solid var(--line);
+  padding:35px 0;
+  color:#888;
+  margin-top:50px;
+}
+
+.notice {
+  color:#ff9da2;
+  padding:15px;
+  background:#3b1217;
+  border-radius:5px;
+  margin:15px 0;
+}
+
+.loading {
+  padding:35px;
+  text-align:center;
+  color:#aeb3bd;
+}
+
+.spinner {
+  display:inline-block;
+  width:23px;
+  height:23px;
+  border:3px solid #ffffff25;
+  border-top-color:var(--red);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+  vertical-align:middle;
+  margin-right:8px;
+}
+
+@keyframes spin {
+  to {
+    transform:rotate(360deg);
+  }
+}
+
+@media(max-width:1100px) {
+  .movie-track {
+    grid-auto-columns:calc((100% - 60px)/4);
+  }
+  .listing-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .hero {
+    height:510px;
+  }
+}
+
+@media(max-width:700px) {
+  .wrap {
+    width:calc(100% - 28px);
+  }
+  .topbar {
+    height:62px;
+    gap:12px;
+  }
+  .brand {
+    font-size:23px;
+  }
+  .mobile-menu {
+    display:block;
+  }
+  .nav {
+    display:none;
+    position:absolute;
+    top:61px;
+    left:0;
+    right:0;
+    background:#101217;
+    padding:18px 22px;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--line);
+  }
+  .nav.open {
+    display:flex;
+  }
+  .searchbox {
+    width:min(43vw,190px);
+    padding:0 8px;
+  }
+  .searchbox input {
+    height:34px;
+  }
+  .hero {
+    height:500px;
+  }
+  .hero-copy {
+    padding:20px 0;
+  }
+  .hero-desc {
+    -webkit-line-clamp:3;
+    font-size:13px;
+  }
+  .hero h1 {
+    font-size:37px;
+  }
+  .section {
+    margin:22px 0 30px;
+  }
+  .section-title {
+    font-size:18px;
+  }
+  .movie-track {
+    grid-auto-columns:calc((100% - 30px)/3);
+    gap:15px;
+  }
+  .movie-title {
+    font-size:12px;
+  }
+  .listing-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px 12px;
+  }
+  .detail-grid {
+    grid-template-columns:105px 1fr;
+    gap:16px;
+  }
+  .detail {
+    padding-top:25px;
+  }
+  .detail h1 {
+    font-size:24px;
+  }
+  .detail-content {
+    font-size:13px;
+  }
+  .meta {
+    gap:6px;
+    font-size:11px;
+  }
+  .meta span {
+    padding:3px 6px;
+  }
+  .footer {
+    font-size:12px;
+  }
+}
+
+@media(max-width:390px) {
+  .movie-track {
+    grid-auto-columns:calc((100% - 15px)/2);
+  }
+  .listing-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .searchbox {
+    width:42vw;
+  }
+}
+
+.topbar {
+  position:sticky;
+  top:0;
+  transition:background .25s;
+}
+
+body.home .hero {
+  margin-top:-76px;
+  height:640px;
+}
+
+body.home .topbar:not(.solid) {
+  background:linear-gradient(#000c,transparent);
+  border-color:transparent;
+  color:#fff;
+}
+
+.hero-nav {
+  position:absolute;
+  right:24px;
+  bottom:30px;
+  z-index:3;
+  display:flex;
+  gap:8px;
+}
+
+.hero-dots i {
+  cursor:pointer;
+}
+
+.hero-dots i:first-child {
+  background:#777;
+}
+
+.hero-dots i.on {
+  background:var(--red);
+}
+
+.ranked .movie-track {
+  grid-auto-columns:calc((100% - 80px)/5);
+}
+
+.rank {
+  position:absolute;
+  left:8px;
+  bottom:0;
+  font-size:68px;
+  font-weight:950;
+  line-height:1;
+  color:#fff;
+  text-shadow:0 2px 12px #000;
+}
+
+.icon {
+  background:none;
+  border:0;
+  color:inherit;
+  font-size:20px;
+}
+
+.tabbar {
+  display:none;
+}
+
+body.light {
+  --bg:#f5f6f8;
+  --panel:#fff;
+  --text:#15171c;
+  --muted:#626975;
+  --line:#dde0e6;
+}
+
+body.light .topbar.solid,body.light:not(.home) .topbar,body.light .nav,body.light .searchbox,body.light .ep:not(.active):not(:hover) {
+  background:#fff;
+  color:#15171c;
+}
+
+body.light .searchbox input,body.light .searchbox button {
+  color:#15171c;
+}
+
+body.light .detail-content {
+  color:#333;
+}
+
+body.light .hero {
+  color:#fff;
+}
+
+@media(max-width:700px) {
+  body.home .hero {
+    margin-top:-62px;
+    height:520px;
+  }
+  .ranked .movie-track {
+    grid-auto-columns:42%;
+  }
+  .hero-nav {
+    display:none;
+  }
+  .tabbar {
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:30;
+    justify-content:space-around;
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom:58px;
+  }
+}
+
+.nav {
+  white-space:nowrap;
+  font-size:17px;
+  font-weight:400;
+  gap:22px;
+}
+
+.more {
+  position:relative;
+}
+
+.more summary {
+  list-style:none;
+  cursor:pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display:none;
+}
+
+.more div {
+  position:absolute;
+  top:32px;
+  left:0;
+  display:grid;
+  gap:12px;
+  background:#111318;
+  color:#eee;
+  padding:14px 20px;
+  border-radius:8px;
+}
+
+.searchbox {
+  margin:0 auto;
+  width:320px;
+  min-width:0;
+  background:#0003;
+  border-color:#fff4;
+}
+
+.tools {
+  display:flex;
+  gap:22px;
+}
+
+.tools a,.tools button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  background:none;
+  border:0;
+  padding:0;
+  color:inherit;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.tools svg {
+  width:26px;
+  height:26px;
+}
+
+@media(max-width:1100px) {
+  .nav {
+    gap:14px;
+    font-size:14px;
+  }
+  .tools {
+    gap:12px;
+  }
+  .tools span {
+    display:none;
+  }
+}
+
+@media(max-width:900px) and (min-width:701px) {
+  .brand {
+    display:none;
+  }
+}
+
+@media(max-width:700px) {
+  .nav {
+    font-size:15px;
+  }
+  .more div {
+    position:static;
+    background:none;
+    color:inherit;
+    padding:10px 14px;
+  }
+  .tools a {
+    display:none;
+  }
+  .searchbox {
+    width:auto;
+    flex:1;
+  }
+}
+
+@media(min-width:701px) {
+  body.light .nav {
+    background:none;
+  }
+  body.light.home .topbar:not(.solid) :is(.nav,.searchbox,.searchbox input,.searchbox button) {
+    background:none;
+    color:#fff;
+  }
+}
+
+.dt {
+  position:relative;
+  margin-top:-76px;
+  min-height:560px;
+  background:#0d0e11;
+  color:#fff;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+}
+
+.dt-bg {
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:0;
+  width:76%;
+  background:center/cover;
+  overflow:hidden;
+}
+
+.dt-bg iframe {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:100%;
+  min-width:1000px;
+  aspect-ratio:16/9;
+  transform:translate(-50%,-50%);
+  border:0;
+  pointer-events:none;
+}
+
+.dt:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#0d0e11 25%,transparent 60%),linear-gradient(0deg,#0d0e11,transparent 40%);
+}
+
+.dt-info {
+  position:relative;
+  z-index:2;
+  padding:100px 0 22px;
+}
+
+.dt-info>* {
+  max-width:440px;
+}
+
+.dt h1 {
+  font-size:32px;
+  margin:0 0 16px;
+  line-height:1.2;
+}
+
+.chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:9px 0;
+}
+
+.chips>* {
+  font-style:normal;
+  font-size:12px;
+  padding:3px 10px;
+  border-radius:4px;
+  background:#8882;
+}
+
+.chips b {
+  background:linear-gradient(90deg,#e50914,#ff6a00);
+  color:#fff;
+}
+
+.chips i {
+  color:var(--red2);
+}
+
+.dt-desc {
+  margin:10px 0 0;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.dt-desc.open {
+  display:block;
+}
+
+.more-btn {
+  background:none;
+  border:0;
+  color:#fff;
+  padding:0;
+  display:block;
+  margin-left:auto;
+}
+
+.dt-act {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.dt-act button {
+  border:0;
+  border-radius:5px;
+  padding:10px 18px;
+  background:#ffffff1c;
+  color:#fff;
+}
+
+.dt-act .play {
+  background:linear-gradient(90deg,#e50914,#ff6a00);
+  padding:10px 30px;
+  font-weight:700;
+}
+
+.tabs {
+  display:flex;
+  gap:28px;
+  border-bottom:1px solid var(--line);
+  margin:8px 0 18px;
+}
+
+.tabs button {
+  background:none;
+  border:0;
+  border-bottom:2px solid transparent;
+  color:inherit;
+  padding:10px 4px;
+}
+
+.tabs .on {
+  color:var(--red2);
+  border-color:var(--red2);
+}
+
+#watch {
+  margin:18px 0;
+}
+
+@media(max-width:700px) {
+  .dt {
+    margin-top:-62px;
+    display:block;
+  }
+  .dt-bg {
+    position:relative;
+    width:100%;
+    height:300px;
+  }
+  .dt:after {
+    background:linear-gradient(0deg,#0d0e11 45%,transparent 70%);
+  }
+  .dt-info {
+    margin-top:-50px;
+    padding-top:0;
+  }
+}
+
+.watch {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:0 16px;
+  padding-top:16px;
+  align-items:start;
+}
+
+.w-bar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+  background:var(--panel);
+  padding:10px 14px;
+}
+
+.w-bar span {
+  flex:1;
+}
+
+.w-bar button {
+  background:none;
+  border:0;
+  color:inherit;
+  padding:0;
+}
+
+.w-bar button:disabled {
+  opacity:.4;
+}
+
+.w-eps,.w-top {
+  background:var(--panel);
+  padding:14px;
+}
+
+.w-eps {
+  align-self:stretch;
+}
+
+.w-eps h3 {
+  margin:0;
+}
+
+.w-eps .episodes {
+  max-height:420px;
+  overflow:auto;
+}
+
+.w-eps .ep {
+  min-width:38px;
+}
+
+.sandbox {
+  display:block;
+  margin-top:18px;
+}
+
+.sandbox small {
+  display:block;
+  color:var(--muted);
+}
+
+.score {
+  color:var(--red2);
+}
+
+.w-info {
+  padding-top:12px;
+}
+
+.w-info h1 {
+  font-size:20px;
+}
+
+.w-top {
+  margin-top:16px;
+}
+
+.w-top h2 {
+  font-size:18px;
+  margin-top:0;
+}
+
+.cast,.rec {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:16px;
+}
+
+.cast {
+  font-size:12px;
+  text-align:center;
+}
+
+.cast i {
+  display:flex;
+  aspect-ratio:2/3;
+  align-items:center;
+  justify-content:center;
+  background:var(--panel2);
+  border-radius:6px;
+  font-size:32px;
+  font-style:normal;
+  margin-bottom:6px;
+}
+
+.top-item {
+  display:grid;
+  grid-template-columns:22px 52px 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.top-item b {
+  color:var(--red2);
+}
+
+.top-item img {
+  width:52px;
+  height:74px;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+.top-item small {
+  display:block;
+  color:var(--muted);
+}
+
+body.lamp:after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:#000e;
+  z-index:40;
+}
+
+body.lamp .w-main {
+  position:relative;
+  z-index:41;
+  color:#fff;
+  background:#000;
+}
+
+body.lamp .w-bar {
+  background:#111;
+}
+
+@media(max-width:900px) {
+  .watch {
+    display:block;
+  }
+  .cast,.rec {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .w-bar span {
+    display:none;
+  }
+}
+
+.cmt-off {
+  background:var(--panel);
+  border-radius:6px;
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+}
+
+#disqus_thread {
+  color-scheme:normal;
+}
+
+#reacts {
+  text-align:center;
+  margin:30px 0;
+}
+
+#reacts>div {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+}
+
+#reacts button {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:56px;
+  background:none;
+  border:1px solid transparent;
+  border-radius:8px;
+  color:inherit;
+  padding:6px;
+  font-size:12px;
+}
+
+#reacts i {
+  font-size:32px;
+  font-style:normal;
+}
+
+#reacts .on {
+  border-color:var(--red);
+}
+
+#reacts button,#reacts i,.poster,.btn,.dt-act button,.ep,.w-bar button,.tools a,.tools button,.top-item,.cast i,.nav a,.nav summary,.tabs button {
+  transition:transform .2s,filter .2s,color .2s,background-color .2s,box-shadow .2s;
+}
+
+#reacts i {
+  display:block;
+}
+
+@media(hover:hover) {
+  #reacts button:hover {
+    background:#8882;
+  }
+  #reacts button:hover i {
+    transform:translateY(-8px) scale(1.35);
+  }
+  .movie:hover .poster {
+    transform:translateY(-6px);
+    box-shadow:0 10px 24px #0009;
+  }
+  .movie:hover .movie-title,.top-item:hover,.nav a:hover,.nav summary:hover,.tools a:hover,.tools button:hover,.w-bar button:not(:disabled):hover,.tabs button:hover {
+    color:var(--red2);
+  }
+  .movie-track {
+    padding-top:8px;
+  }
+  .btn:hover,.dt-act button:hover,.ep:hover {
+    transform:translateY(-2px);
+    filter:brightness(1.2);
+  }
+  .tools a:hover,.tools button:hover {
+    transform:translateY(-3px);
+  }
+  .top-item:hover {
+    transform:translateX(4px);
+  }
+  .cast>div:hover i {
+    transform:scale(1.05);
+    filter:brightness(1.3);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition:none!important;
+  }
+}
+
+.footer {
+  text-align:center;
+  padding:36px 16px;
+  background:var(--panel);
+}
+
+.footer p {
+  font-size:16px;
+  margin:12px 0;
+}
+
+.footer small {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.f-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:14px;
+}
+
+.f-links a {
+  padding:0 12px;
+  border-left:1px solid var(--line);
+}
+
+.f-links a:first-child {
+  border:0;
+}
+
+.f-links a:hover {
+  color:var(--red2);
+}
+
+.info {
+  grid-column:1/-1;
+  max-width:70ch;
+  line-height:1.8;
+}
+
+.fab {
+  position:fixed;
+  right:22px;
+  bottom:26px;
+  z-index:25;
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:var(--panel2);
+  overflow:hidden;
+}
+
+.fab button {
+  width:50px;
+  height:54px;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:none;
+  color:var(--text);
+  transition:background-color .2s;
+}
+
+.fab button+button {
+  border-top:1px solid var(--line);
+}
+
+.fab button:hover {
+  background:#8884;
+}
+
+.fab svg {
+  width:24px;
+  height:24px;
+}
+
+@media(max-width:700px) {
+  .fab {
+    bottom:74px;
+    right:12px;
+  }
+}
+
+.fab #backBtn,body.film .fab #topBtn {
+  display:none;
+}
+
+body.film .fab #backBtn {
+  display:grid;
+}
+
+body.film .fab #appBtn {
+  border-top:0;
+}
+
+.round {
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:0;
+  display:grid;
+  place-items:center;
+  transition:transform .2s,filter .2s;
+}
+
+.round svg {
+  width:26px;
+  height:26px;
+}
+
+.round.play {
+  background:var(--red);
+  color:#fff;
+}
+
+.round.mark {
+  background:#fff;
+  color:#111;
+}
+
+.round.mark.on {
+  color:var(--red);
+}
+
+.round:hover {
+  transform:scale(1.12);
+  filter:brightness(1.1);
+}
+
+.hero .eyebrow {
+  display:none;
+}
+
+.quality {
+  left:auto;
+  right:0;
+  top:0;
+  border-radius:0 0 0 7px;
+  background:linear-gradient(90deg,#e50914,#ff6a00);
+  padding:4px 9px;
+}
+
+.episode-tag {
+  right:auto;
+  bottom:auto;
+  left:6px;
+  top:6px;
+}
+
+.episode-tag:empty {
+  display:none;
+}
+
+.year,.star {
+  position:absolute;
+  bottom:6px;
+  font-size:12px;
+  color:#fff;
+  text-shadow:0 1px 4px #000;
+}
+
+.year {
+  left:9px;
+}
+
+.star {
+  right:9px;
+}
+
+.tools svg {
+  color:var(--red2);
+}
+
+@media(min-width:1101px) {
+  :root {
+    --max:2200px;
+  }
+  .wrap {
+    width:calc(100% - 128px);
+  }
+  .topbar>.wrap {
+    width:100%!important;
+    padding:0 36px;
+  }
+  body.home .hero {
+    height:500px;
+  }
+  .hero-bg {
+    opacity:.9;
+    filter:none;
+    transform:none;
+    background-position:center 20%;
+  }
+  .hero:after {
+    background:linear-gradient(90deg,#090a0de6 0%,#090a0d99 32%,#090a0d22 65%,#090a0d33),linear-gradient(0deg,#090a0d 0%,transparent 35%);
+  }
+  .hero-copy {
+    padding:60px 0 0;
+  }
+  .hero h1 {
+    margin:0 0 8px;
+  }
+  .meta {
+    margin:10px 0;
+  }
+  .hero-desc {
+    -webkit-line-clamp:3;
+    margin:8px 0;
+  }
+  .actions {
+    margin-top:14px;
+  }
+  .hero-dots {
+    position:absolute;
+    right:0;
+    top:66%;
+  }
+  .hero-nav {
+    left:14px;
+    right:14px;
+    top:45%;
+    bottom:auto;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .hero-nav .arrow {
+    pointer-events:auto;
+    background:none;
+    border:0;
+    font-size:40px;
+    width:36px;
+    height:48px;
+  }
+  #homeSections {
+    padding-top:0;
+  }
+  #homeSections .section:first-child {
+    margin-top:0;
+  }
+  .section {
+    position:relative;
+  }
+  .section-controls .arrow {
+    position:absolute;
+    top:50%;
+    z-index:5;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+  }
+  .section-controls .arrow:first-child {
+    left:-50px;
+  }
+  .section-controls .arrow:last-child {
+    right:-50px;
+  }
+}
+
+@media(min-width:1400px) {
+  .movie-track,.ranked .movie-track {
+    grid-auto-columns:calc((100% - 105px)/8);
+    gap:15px;
+  }
+  .listing-grid {
+    grid-template-columns:repeat(8,minmax(0,1fr));
+  }
+}
+
+@media(min-width:1101px) {
+  body.home .hero {
+    height:590px;
+  }
+  .hero:after {
+    background:linear-gradient(90deg,#090a0de6 0%,#090a0d99 32%,#090a0d22 65%,#090a0d33),linear-gradient(0deg,#090a0d 0%,#090a0d99 12%,transparent 32%);
+  }
+  .hero-inner {
+    align-items:flex-start;
+  }
+  .hero-copy {
+    padding-top:122px;
+  }
+  .hero-nav {
+    top:32%;
+  }
+  .hero-dots {
+    top:68%;
+  }
+  #homeSections {
+    position:relative;
+    z-index:3;
+    margin-top:-82px;
+  }
+}
+
+@media(min-width:701px) {
+  .dt-info.wrap,.dt+.wrap {
+    width:calc(100% - 96px);
+  }
+  .dt-info {
+    padding-bottom:12px;
+  }
+  .dt-info>* {
+    max-width:540px;
+  }
+  .dt h1 {
+    font-size:36px;
+    margin-bottom:26px;
+  }
+  .dt .chips {
+    gap:10px;
+    margin:12px 0;
+  }
+  .dt .chips>* {
+    font-size:15px;
+    padding:3px 13px;
+  }
+  .dt-desc {
+    font-size:16px;
+    line-height:1.55;
+  }
+  .dt .more-btn {
+    font-size:15px;
+  }
+  .dt-act {
+    flex-wrap:nowrap;
+    gap:15px;
+  }
+  .dt-act button,.dt-act .play {
+    flex:1;
+    height:44px;
+    padding:0 10px;
+    font-size:16px;
+    white-space:nowrap;
+  }
+  .dt+.wrap .tabs {
+    gap:40px;
+  }
+  .dt+.wrap .tabs button {
+    font-size:17px;
+    padding:12px 8px;
+  }
+}
+
+.bi {
+  width:19px;
+  height:19px;
+  vertical-align:-4px;
+  margin-right:4px;
+}
+
+.w-bar .bi {
+  width:17px;
+  height:17px;
+}
+
+.cast {
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  padding-bottom:8px;
+  scrollbar-width:thin;
+}
+
+.cast>div {
+  flex:0 0 92px;
+}
+
+.cast i {
+  aspect-ratio:1;
+  border-radius:50%;
+  font-size:28px;
+}
+
+.ranked .poster {
+  border-radius:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20300%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2012Q0%200%2012%201L188%2019Q200%2020%20200%2032V288Q200%20300%20188%20300H12Q0%20300%200%20288Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20300%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2012Q0%200%2012%201L188%2019Q200%2020%20200%2032V288Q200%20300%20188%20300H12Q0%20300%200%20288Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+.ranked .movie:nth-child(even) .poster {
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20300%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2032Q0%2020%2012%2019L188%201Q200%200%20200%2012V288Q200%20300%20188%20300H12Q0%20300%200%20288Z%27/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20300%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2032Q0%2020%2012%2019L188%201Q200%200%20200%2012V288Q200%20300%20188%20300H12Q0%20300%200%20288Z%27/%3E%3C/svg%3E");
+}
+
+.ranked .quality,.ranked .episode-tag,.ranked .year,.ranked .star {
+  display:none;
+}
+
+.langs {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  white-space:nowrap;
+  font-size:12px;
+  color:#fff;
+}
+
+.langs span {
+  padding:3px 8px;
+  background:#1565c0;
+}
+
+.langs .tm {
+  background:#239b56;
+}
+
+.langs .lt {
+  background:#8e44ad;
+}
+
+.langs span:first-child {
+  border-radius:6px 0 0 0;
+}
+
+.langs span:last-child {
+  border-top-right-radius:6px;
+}
+
+.ranked .rank {
+  position:static;
+  float:left;
+  margin:8px 10px 0 2px;
+  font-size:44px;
+  font-style:italic;
+  color:var(--red2);
+  text-shadow:none;
+}
+
+@media(min-width:1101px) {
+  .ranked .movie-track {
+    grid-auto-columns:calc((100% - 64px)/5);
+    gap:16px;
+  }
+}
+
+.hero-video {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  container-type:size;
+}
+
+.hero-video iframe {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:max(100cqw,178cqh);
+  height:max(100cqh,56.25cqw);
+  transform:translate(-50%,-50%);
+  border:0;
+}
+
+.hero-sound {
+  position:absolute;
+  right:26px;
+  bottom:110px;
+  z-index:4;
+  border:1px solid #fff5;
+  border-radius:20px;
+  background:#0008;
+  color:#fff;
+  padding:7px 14px;
+}
+
+body,button,input {
+  font-family:'Be Vietnam Pro',Arial,sans-serif;
+}
+
+h1,h2,h3,.brand,.section-title,.movie-title,.rank {
+  font-weight:800!important;
+  letter-spacing:0!important;
+}
+
+@media(max-width:700px) {
+  body.home .hero {
+    height:auto;
+    margin-top:0;
+  }
+  .hero:after {
+    display:none;
+  }
+  .hero-bg {
+    position:relative;
+    inset:auto;
+    height:56.25vw;
+    opacity:1;
+    filter:none;
+    transform:none;
+  }
+  .hero-video {
+    bottom:auto;
+    height:56.25vw;
+  }
+  .hero-sound {
+    right:10px;
+    bottom:auto;
+    top:calc(56.25vw - 42px);
+    font-size:12px;
+  }
+  .hero-inner {
+    height:auto;
+  }
+  .hero-copy {
+    padding:14px 0 6px;
+  }
+  .hero h1 {
+    font-size:30px;
+    margin:0;
+  }
+  .actions {
+    margin-top:14px;
+  }
+  main {
+    padding-top:0;
+  }
+  #homeSections .section:first-child {
+    margin-top:12px;
+  }
+  .brand {
+    font-size:18px;
+  }
+  .searchbox {
+    min-width:90px;
+  }
+  .episode-tag {
+    top:30px;
+  }
+}
+  ]]></b:skin>
+</head>
+<body>
+
+<!-- Thanh menu trên cùng -->
+<header class='topbar'>
+<div class='wrap' style='display:flex;align-items:center;gap:28px;width:100%'><button aria-label='Mở menu' class='mobile-menu' id='menuBtn'>&#9776;</button><a class='brand' href='/'>NGUONPHIM<em>CHILL</em></a>
+<nav class='nav' id='mainNav'><a href='/'>Trang chủ</a>
+<a href='/?type=single'>Phim lẻ</a>
+<a href='/?type=hoathinh'>Hoạt hình</a>
+<a href='/?type=series'>Phim bộ</a>
+<a href='/?type=all'>Phim mới</a>
+<details class='more'><summary>Quốc Gia &#9662;</summary>
+<div><a href='/?country=han-quoc'>Hàn Quốc</a>
+<a href='/?country=trung-quoc'>Trung Quốc</a>
+<a href='/?country=au-my'>Âu Mỹ</a>
+<a href='/?country=nhat-ban'>Nhật Bản</a>
+<a href='/?country=thai-lan'>Thái Lan</a>
+</div>
+</details>
+</nav>
+<form class='searchbox' id='searchForm'><input autocomplete='off' id='searchInput' placeholder='Tìm tên phim...'/><button aria-label='Tìm kiếm'>&#8981;</button>
+</form>
+<div class='tools'><a href='/?my=history'><svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' viewBox='0 0 24 24'><path d='M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2'/></svg><span>Lịch sử</span></a>
+<a href='/?my=fav'><svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' viewBox='0 0 24 24'><path d='M6 3h12v18l-6-4-6 4z'/></svg><span>Xem sau</span></a><button aria-label='Đổi giao diện sáng tối' id='themeBtn' type='button'><svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' viewBox='0 0 24 24'><path d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'/></svg><span>Sáng/Tối</span></button>
+</div>
+</div>
+</header>
+
+<!-- Trang chủ -->
+<div id='homeView'>
+<section class='hero'>
+<div class='hero-bg' id='heroBg'>
+</div>
+<div class='wrap hero-inner'>
+<div class='hero-copy' id='heroCopy'>
+<div class='loading'><span class='spinner'/>Đang tải phim...</div>
+</div>
+</div>
+</section>
+<main class='wrap' id='homeSections'>
+<div class='loading'><span class='spinner'/>Đang kết nối kho phim...</div>
+</main>
+</div>
+
+<!-- Trang danh sách -->
+<div class='wrap page' id='listingView' style='display:none'>
+<div class='listing-head'><h1 id='listingTitle'>Tất cả phim</h1>
+</div>
+<div class='listing-grid' id='listingGrid'>
+</div>
+<div style='text-align:center;margin-top:24px'><button class='btn' id='moreBtn' style='display:none'>Xem thêm</button>
+</div>
+</div>
+
+<!-- Trang chi tiết và xem phim -->
+<div class='page' id='detailView' style='display:none'>
+<div id='detailRoot'>
+<div class='loading'><span class='spinner'/>Đang tải thông tin phim...</div>
+</div>
+</div>
+
+<!-- Menu dưới trên điện thoại -->
+<nav class='tabbar'><a href='/'>Trang chủ</a>
+<a href='/?type=series'>Phim bộ</a>
+<a href='/?type=single'>Phim lẻ</a>
+<a href='/?my=fav'>Xem sau</a>
+<a href='/?my=history'>Lịch sử</a>
+</nav>
+
+<!-- Chân trang -->
+<footer class='footer'><a class='brand' href='/'>NGUONPHIM<em>CHILL</em></a><p>Xem các bộ phim và chương trình truyền hình hay, được cập nhật hằng ngày.</p><small>&#169; 2026 NguonPhimChill.</small>
+<div class='f-links'><a href='/?info=about'>Về chúng tôi</a>
+<a href='/?info=privacy'>Chính sách bảo mật</a>
+<a href='/?info=disclaimer'>Tuyên bố miễn trách nhiệm</a>
+</div>
+</footer>
+<div class='fab'><button aria-label='Lên đầu trang' id='topBtn' type='button'><svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M12 20V4M5 11l7-7 7 7'/></svg></button><button aria-label='Tải ứng dụng' id='appBtn' type='button'><svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M12 3v12M7 10l5 5 5-5M4 17v3h16v-3'/></svg></button><button aria-label='Quay lại' id='backBtn' type='button'><svg aria-hidden='true' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M20 12H4M11 5l-7 7 7 7'/></svg></button>
+</div>
+<b:section class='blog-section' id='main' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='false'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>true</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='this'>
+  <div class='blog-posts hfeed container'>
+    <b:loop index='i' values='data:posts' var='post'>
+      <b:include data='post' name='postCommentsAndAd'/>
+    </b:loop>
+  </div>
+  <b:include cond='data:view.isMultipleItems' name='postPagination'/>
+  <b:include name='feedLinks'/>
+  <b:if cond='data:blog.isGoogleEverywhereLinkTooltipEnabled'>
+    <b:include name='tooltipCss'/>
+  </b:if>
+</b:includable>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+    <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+    <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+    <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+    <b:includable id='googlePlusShare'>
+</b:includable>
+    <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+    <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+    <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+    <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+    <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+    <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postMetadataJSONImage'>
+  &quot;image&quot;: {
+    &quot;@type&quot;: &quot;ImageObject&quot;,
+    <b:if cond='data:post.featuredImage.isResizable'>
+    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
+    &quot;height&quot;: 630,
+    &quot;width&quot;: 1200
+    <b:else/>
+    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+    &quot;height&quot;: 348,
+    &quot;width&quot;: 1200
+    </b:if>
+  },
+</b:includable>
+    <b:includable id='postMetadataJSONPublisher'>
+ &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Blogger&quot;,
+    &quot;logo&quot;: {
+      &quot;@type&quot;: &quot;ImageObject&quot;,
+      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+      &quot;width&quot;: 206,
+      &quot;height&quot;: 60
+    }
+  },
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+    <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+    <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+    <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+    <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+  </b:widget>
+</b:section>
+<script src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'/>
+<script type='text/javascript'>//<![CDATA[
+(function () {
+    'use strict';
+    // Dán link Cloudflare Worker vào giữa hai dấu nháy. Để trống thì gọi thẳng Apps Script.
+    const WORKER = 'https://phim-api.duynguyen33455.workers.dev/';
+    const API = WORKER || 'https://script.google.com/macros/s/AKfycbxpwKU-D-9hdgBRXCTKcsjQKzpTiznJCM96Nyco2D1xhrkZf8Z1VMNIIsAYlbyt5bmi/exec', SITE = 'site_6ed19eea04464098afa1d21538bafa5f';
+    const $ = s => document.querySelector(s);
+    let movies = [], heroIndex = 0, heroTimer = null;
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const slug = () => new URLSearchParams(location.search).get('xem');
+
+    function apiUrl(action, extra = {}) {
+        const u = new URL(API);
+        u.searchParams.set('api', '1');
+        u.searchParams.set('action', action);
+        u.searchParams.set('site_id', SITE);
+        Object.entries(extra).forEach(([k, v]) => u.searchParams.set(k, v));
+        return u.toString();
+    }
+
+    function jsonp(url) {
+        return new Promise((resolve, reject) => {
+            const cb = 'kkp_' + Math.random().toString(36).slice(2);
+            const sc = document.createElement('script');
+            let done = false;
+            const timer = setTimeout(() => finish(new Error('API timeout')), 15000);
+
+            function finish(err, data) {
+                if (done)
+                    return;
+                done = true;
+                clearTimeout(timer);
+                delete window[cb];
+                sc.remove();
+                err ? reject(err) : resolve(data);
+            }
+            window[cb] = d => finish(null, d);
+            sc.onerror = () => finish(new Error('Không tải được API'));
+            sc.src = url + '&callback=' + cb;
+            document.head.appendChild(sc);
+        });
+    }
+
+    async function request(action, extra = {}) {
+        const url = apiUrl(action, extra);
+        try {
+            const r = await fetch(url, { method: 'GET', cache: 'no-store' });
+            if (!r.ok)
+                throw Error('HTTP ' + r.status);
+            const d = await r.json();
+            if (d && typeof d === 'object')
+                return d;
+            throw Error('JSON không hợp lệ');
+        }
+        catch (e) {
+            return await jsonp(url);
+        }
+    }
+
+    function listFrom(d) {
+        if (Array.isArray(d))
+            return d;
+        if (Array.isArray(d?.data))
+            return d.data;
+        if (Array.isArray(d?.data?.movies))
+            return d.data.movies;
+        if (Array.isArray(d?.movies))
+            return d.movies;
+        return [];
+    }
+
+    function img(m) {
+        return m.poster_url || m.thumb_url || m.thumb || m.poster || '';
+    }
+
+    function name(m) {
+        return m.name || m.title || 'Chưa có tên';
+    }
+
+    function meta(m) {
+        return [m.year, m.quality, m.lang || m.lang_key].filter(Boolean).join(' · ');
+    }
+    const load = k => {
+        try {
+            return JSON.parse(localStorage.getItem(k)) || [];
+        }
+        catch (e) {
+            return [];
+        }
+    }, save = (k, v) => {
+        try {
+            localStorage.setItem(k, JSON.stringify(v));
+        }
+        catch (e) {
+        }
+    };
+    const pick = m => ({ slug: m.slug, name: name(m), origin_name: m.origin_name, poster_url: img(m), quality: m.quality, episode_current: m.episode_current });
+
+    function langTags(m) {
+        const l = String(m.lang || m.lang_key || '').toLowerCase(), n = (String(m.episode_current || '').match(/\d+/) || [''])[0];
+        const t = [['PĐ.', /vietsub|phụ đề/, 'sub'], ['TM.', /thuyết minh|thuyet-minh/, 'tm'], ['LT.', /lồng tiếng|long-tieng/, 'lt']].filter(x => x[1].test(l));
+        return t.length ? `<div class="langs">${t.map(x => `<span class="${x[2]}">${x[0]}${n ? ' <b>' + n + '</b>' : ''}</span>`).join('')}</div>` : '';
+    }
+
+    function card(m, rank) {
+        const image = img(m);
+        return `<article class="movie"><a href="?xem=${encodeURIComponent(m.slug || '')}" class="movie-link"><div class="poster">${image ? `<img loading="lazy" src="${esc(image)}" alt="${esc(name(m))}"/>` : ''}<span class="quality">${esc(names(m.category)[0] || m.quality || 'HD')}</span>${!rank && m.year ? `<span class="year">${esc(m.year)}</span>` : ''}${m.tmdb && Number(m.tmdb.vote_average) ? `<span class="star">☆ ${Number(m.tmdb.vote_average).toFixed(1)}</span>` : ''}<span class="episode-tag">${esc(m.episode_current || m.status || '')}</span>${rank ? langTags(m) : ''}</div>${rank ? `<b class="rank">${rank}</b>` : ''}<div class="movie-title">${esc(name(m))}</div><div class="movie-sub">${esc(m.origin_name || meta(m))}</div></a></article>`;
+    }
+
+    function section(title, arr, id, top) {
+        if (!arr.length)
+            return '';
+        return `<section class="section${top ? ' ranked' : ''}" id="${id}"><div class="section-head"><h2 class="section-title">${esc(title)}</h2><div class="section-controls"><button class="arrow" data-scroll="${id}" data-dir="-1">‹</button><button class="arrow" data-scroll="${id}" data-dir="1">›</button></div></div><div class="movie-track" id="track-${id}">${arr.slice(0, top ? 10 : 24).map((m, i) => card(m, top ? i + 1 : 0)).join('')}</div></section>`;
+    }
+    let slides = [];
+
+    function widen(m) {
+        const a = m.thumb_url, b = m.poster_url;
+        if (!a || !b || a === b)
+            return;
+        const t = new Image();
+        t.onload = () => {
+            if (t.naturalHeight > t.naturalWidth && slides[heroIndex] === m)
+                $('#heroBg').style.backgroundImage = `url("${b.replace(/"/g, '%22')}")`;
+        };
+        t.src = a;
+    }
+    const trailers = {};
+
+    async function heroTrailer(m) {
+        const bg = $('#heroBg'), box = bg.parentNode;
+        box.querySelectorAll('.hero-video,.hero-sound').forEach(x => x.remove());
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+            return;
+        let url = m.trailer_url || trailers[m.slug];
+        if (url === undefined) {
+            try {
+                const d = await get('detail', { slug: m.slug });
+                url = d.data.movie.trailer_url || '';
+            }
+            catch (e) {
+                url = '';
+            }
+            trailers[m.slug] = url;
+        }
+        const yt = String(url).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+        if (!yt || slides[heroIndex] !== m || box.querySelector('.hero-video'))
+            return;
+        bg.insertAdjacentHTML('afterend', `<div class="hero-video"><iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1&mute=1&controls=0&playsinline=1&loop=1&playlist=${yt[1]}&rel=0&enablejsapi=1" allow="autoplay" tabindex="-1" title="Trailer"></iframe></div>`);
+        box.insertAdjacentHTML('beforeend', '<button type="button" class="hero-sound">Bật tiếng</button>');
+        const f = box.querySelector('.hero-video iframe'), btn = box.querySelector('.hero-sound');
+        let muted = true;
+        btn.onclick = () => {
+            muted = !muted;
+            f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: muted ? 'mute' : 'unMute', args: [] }), 'https://www.youtube.com');
+            btn.textContent = muted ? 'Bật tiếng' : 'Tắt tiếng';
+        };
+        clearTimeout(heroTimer);
+        heroTimer = setTimeout(() => show(heroIndex + 1), 40000);
+    }
+
+    function show(i) {
+        heroIndex = (i + slides.length) % slides.length;
+        hero(slides[heroIndex]);
+        widen(slides[heroIndex]);
+        $('#heroCopy').insertAdjacentHTML('beforeend', '<div class="hero-dots">' + slides.map((x, j) => `<i data-slide="${j}" class="${j === heroIndex ? 'on' : ''}"></i>`).join('') + '</div>');
+        clearTimeout(heroTimer);
+        heroTimer = setTimeout(() => show(heroIndex + 1), 7000);
+        heroTrailer(slides[heroIndex]);
+    }
+
+    function paintHeroFav(m) {
+        const b = $('#heroFav'), has = () => load('fav').some(x => x.slug === m.slug);
+        const paint = () => {
+            const on = has();
+            b.setAttribute('aria-label', on ? 'Bỏ khỏi Xem sau' : 'Thêm vào Xem sau');
+            b.title = b.getAttribute('aria-label');
+            b.classList.toggle('on', on);
+            b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path><path d="${on ? 'M9 10l2 2 4-4' : 'M12 7v6M9 10h6'}"></path></svg>`;
+        };
+        b.onclick = () => {
+            const rest = load('fav').filter(x => x.slug !== m.slug);
+            save('fav', has() ? rest : [pick(m), ...rest]);
+            paint();
+        };
+        paint();
+    }
+
+    function hero(m) {
+        if (!m)
+            return;
+        const background = m.thumb_url || m.poster_url || img(m);
+        $('#heroBg').style.backgroundImage = background ? `url("${background.replace(/"/g, '%22')}")` : '';
+        $('#heroCopy').innerHTML = `<div class="eyebrow">Phim nổi bật · KKPHIM CENTRAL</div><h1><a href="?xem=${encodeURIComponent(m.slug || '')}">${esc(name(m))}</a></h1><div class="meta">${[m.year, m.quality, m.lang || m.lang_key, m.episode_current].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div><p class="hero-desc">${esc((m.content || '').replace(/<[^>]*>/g, ' ').slice(0, 420))}</p><div class="actions"><a class="round play" aria-label="Xem ngay" href="?xem=${encodeURIComponent(m.slug || '')}&tap=${(load('history').find(x => x.slug === m.slug) || {}).ep || 0}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></a><button type="button" class="round mark" id="heroFav"></button></div>`;
+        paintHeroFav(m);
+    }
+
+    // Lưu tạm chi tiết phim trong tab hiện tại, dùng lại tối đa 10 phút.
+    function saved(slug) {
+        try {
+            const x = JSON.parse(sessionStorage.getItem('d_' + slug));
+            return x && Date.now() - x.at < 600000 ? x.d : null;
+        }
+        catch (e) {
+            return null;
+        }
+    }
+    const pending = {};
+    let prefetched = 0, hoverTimer = null;
+
+    function detailData(slug) {
+        const old = saved(slug);
+        if (old)
+            return Promise.resolve(old);
+        if (!pending[slug])
+            pending[slug] = request('detail', { slug: slug }).then(d => {
+                if (d.success !== false) {
+                    try {
+                        sessionStorage.setItem('d_' + slug, JSON.stringify({ at: Date.now(), d: d }));
+                    }
+                    catch (e) {
+                    }
+                }
+                return d;
+            }).finally(() => delete pending[slug]);
+        return pending[slug];
+    }
+
+    // Tải trước khi người xem dừng chuột hoặc chạm vào liên kết phim.
+    function preload(e) {
+        clearTimeout(hoverTimer);
+        const link = e.target.closest && e.target.closest('a[href*="?xem="]');
+        if (!link)
+            return;
+        const s = new URL(link.href, location.href).searchParams.get('xem');
+        hoverTimer = setTimeout(() => {
+            if (s && prefetched < 25 && !saved(s) && !pending[s]) {
+                prefetched++;
+                detailData(s).catch(() => { });
+            }
+        }, 150);
+    }
+    document.addEventListener('mouseover', preload);
+    document.addEventListener('touchstart', preload, { passive: true });
+    document.addEventListener('touchmove', () => clearTimeout(hoverTimer), { passive: true });
+
+    async function get(action, extra) {
+        const d = action === 'detail' ? await detailData(extra.slug) : await request(action, extra);
+        if (d.success === false)
+            throw Error(d.error || 'API trả về lỗi');
+        return d;
+    }
+
+    async function loadHome() {
+        // Các hàng phim ở trang chủ. Giữ nguyên vị trí 2 hàng đầu (banner và Top 10).
+        const rows = [
+            ['Phim Trung Quốc', { country: 'trung-quoc' }],
+            ['Top 10 xem nhiều', { sort: 'view' }],
+            ['Đang chiếu rạp', { chieurap: 1 }],
+            ['Phim bộ', { type: 'series' }],
+            ['Phim lẻ', { type: 'single' }],
+            ['Phim Hàn Quốc', { country: 'han-quoc' }],
+            ['Phim Âu Mỹ', { country: 'au-my' }],
+            ['Phim mới cập nhật', {}],
+            ['Hoạt hình', { type: 'hoathinh' }],
+            
+        ];
+        const KEY = 'home_v1_' + JSON.stringify(rows);
+        let shown = '';
+        const render = lists => {
+            const json = JSON.stringify(lists);
+            if (json === shown)
+                return;
+            if (!lists[0] || !lists[0].length)
+                throw Error('Website này chưa có phim.');
+            shown = json;
+            slides = lists[0].slice(0, 6);
+            show(0);
+            $('#homeSections').innerHTML = rows.map((r, i) => section(r[0], lists[i], 'sec' + i, i === 1)).join('');
+            $('#homeSections').insertAdjacentHTML('afterbegin', section('Tiếp tục xem', load('history'), 'cont'));
+            save(KEY, lists);
+        };
+        try {
+            // Hiện ngay dữ liệu lần trước, sau đó mới tải bản mới.
+            const old = load(KEY);
+            if (old.length)
+                render(old);
+            let lists;
+            try {
+                lists = (await get('bundle', { q: JSON.stringify(rows.map(r => r[1])) })).data;
+            }
+            catch (e) {
+                // API chưa cập nhật: tải từng hàng như cũ.
+                lists = await Promise.all(rows.map((r, i) => get('list', Object.assign({ limit: 18 }, i ? { fields: 'lite' } : {}, r[1])).then(d => d.data).catch(err => { if (!i) throw err; return []; })));
+            }
+            render(lists);
+        }
+        catch (e) {
+            if (shown)
+                return;
+            $('#heroCopy').innerHTML = `<div class="notice">Không tải được phim: ${esc(e.message)}</div>`;
+            $('#homeSections').innerHTML = '';
+        }
+    }
+
+    function openView(view) {
+        $('#homeView').style.display = view === 'home' ? 'block' : 'none';
+        $('#listingView').style.display = view === 'list' ? 'block' : 'none';
+        $('#detailView').style.display = view === 'detail' ? 'block' : 'none';
+    }
+    let hls = null;
+
+    function playSource(ep) {
+        const box = $('#playerBox');
+        if (hls) {
+            hls.destroy();
+            hls = null;
+        }
+        const embed = () => {
+            if (hls) {
+                hls.destroy();
+                hls = null;
+            }
+            const src = ep.link_embed + (ep.link_embed.includes('?') ? '&' : '?') + 'autoplay=1';
+            box.innerHTML = `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="true" ${load('sandbox') === true ? 'sandbox="allow-scripts allow-same-origin allow-presentation"' : ''}></iframe>`;
+        };
+        if (!ep.link_m3u8) {
+            if (ep.link_embed)
+                embed();
+            else
+                box.innerHTML = '<div class="loading">Tập này chưa có nguồn phát.</div>';
+            return;
+        }
+        box.innerHTML = '<video controls="controls" autoplay="autoplay" playsinline="playsinline" style="width:100%;height:100%"></video>';
+        const v = box.firstChild;
+        const start = () => v.play().catch(() => {
+            v.muted = true;
+            v.play().catch(() => {
+            });
+        });
+        if (window.Hls && Hls.isSupported()) {
+            hls = new Hls();
+            hls.on(Hls.Events.MANIFEST_PARSED, start);
+            hls.on(Hls.Events.ERROR, (e, d) => {
+                if (d.fatal && ep.link_embed)
+                    embed();
+            });
+            hls.loadSource(ep.link_m3u8);
+            hls.attachMedia(v);
+        }
+        else {
+            v.onloadedmetadata = start;
+            v.onerror = () => {
+                if (ep.link_embed)
+                    embed();
+            };
+            v.src = ep.link_m3u8;
+        }
+    }
+
+    function plain(html) {
+        return new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent;
+    }
+    const names = v => [].concat(v || []).map(x => typeof x === 'string' ? x : x && x.name).filter(Boolean);
+
+    async function loadDetail(s) {
+        openView('detail');
+        document.body.classList.add('home');
+        try {
+            const d = await get('detail', { slug: s });
+            const m = d.data.movie, eps = d.data.episodes || [];
+            const cats = names(m.category), cast = names(m.actor), score = Number(m.tmdb && m.tmdb.vote_average || 0), bg = m.thumb_url || img(m);
+            const yt = String(m.trailer_url || '').match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+            const groups = {};
+            eps.forEach((ep, i) => {
+                const k = [ep.server_name, ep.language].filter(Boolean).join(' - ') || 'Danh sách tập';
+                (groups[k] = groups[k] || []).push(i);
+            });
+            $('#detailRoot').innerHTML = `<div class="dt"><div class="dt-bg" style="background-image:url('${esc(encodeURI(bg))}')">${yt && innerWidth > 900 ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt[1]}&playsinline=1" allow="autoplay" tabindex="-1" title="Trailer"></iframe>` : ''}</div>
+ <div class="dt-info wrap"><h1>${esc(name(m))}</h1><div class="chips"><b>${esc(m.quality || 'HD')}</b>${[m.lang || m.lang_key, m.episode_current].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+ <div class="chips">${score ? `<i>★ ${score.toFixed(1)}</i>` : ''}${m.year ? `<span>${esc(m.year)}</span>` : ''}${cats.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+ <p class="dt-desc" id="desc">${esc(plain(m.content) || 'Chưa có mô tả.')}</p><button class="more-btn" id="descBtn">Xem thêm</button>
+ <div class="dt-act"><button class="play" id="playBtn">▶ Xem ngay</button><button id="favBtn"></button><button id="shareBtn"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7zM10 13l5-5"></path></svg> <span>Chia sẻ</span></button></div></div></div>
+ <div class="wrap"> <div class="tabs"><button class="on" data-tab="t1">Tập phim</button><button data-tab="t2">Diễn viên</button><button data-tab="t3">Đề xuất</button></div>
+ <div class="pane" id="t1">${Object.keys(groups).map(k => `<div class="server-name">${esc(k)}</div><div class="episodes">${groups[k].map(i => `<button class="ep" data-ep="${i}">${esc(eps[i].episode_name || 'Tập ' + (i + 1))}</button>`).join('')}</div>`).join('') || '<p>Phim chưa có tập.</p>'}</div>
+ <div class="pane" id="t2" hidden><p><b>Đạo diễn:</b> ${esc(names(m.director).join(', ') || 'Đang cập nhật')}</p><div class="chips">${cast.map(x => `<span>${esc(x)}</span>`).join('') || 'Đang cập nhật'}</div></div>
+ <div class="pane" id="t3" hidden><div class="listing-grid" id="recGrid">Đang tải...</div></div></div>`;
+            const isFav = () => load('fav').some(x => x.slug === s), paint = () => $('#favBtn').innerHTML = isFav() ? '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20C6 16.500 3 13.500 3 9.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1M14 17l2.500 2.500L21 15"></path></svg> Đã lưu' : '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20C6 16.500 3 13.500 3 9.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1M17.500 13v7M14 16.500h7"></path></svg> Xem sau';
+            paint();
+            $('#favBtn').onclick = () => {
+                const rest = load('fav').filter(x => x.slug !== s);
+                save('fav', isFav() ? rest : [pick(Object.assign({}, m, { slug: s })), ...rest]);
+                paint();
+            };
+            $('#shareBtn').onclick = async (e) => {
+                const t = e.currentTarget.querySelector('span');
+                try {
+                    if (navigator.share)
+                        await navigator.share({ title: name(m), url: location.href });
+                    else {
+                        await navigator.clipboard.writeText(location.href);
+                        t.textContent = 'Đã sao chép link';
+                    }
+                }
+                catch (x) {
+                }
+            };
+            $('#descBtn').onclick = e => e.target.textContent = $('#desc').classList.toggle('open') ? 'Thu gọn' : 'Xem thêm';
+            const play = i => {
+                if (eps[i])
+                    location.href = '?xem=' + encodeURIComponent(s) + '&tap=' + i;
+            };
+            $('#playBtn').onclick = () => {
+                const old = load('history').find(x => x.slug === s);
+                play(old && eps[old.ep] ? old.ep : 0);
+            };
+            document.querySelectorAll('.ep').forEach(b => b.onclick = () => play(Number(b.dataset.ep)));
+            document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => document.querySelectorAll('[data-tab]').forEach(x => {
+                x.classList.toggle('on', x === b);
+                $('#' + x.dataset.tab).hidden = x !== b;
+            }));
+            get('list', Object.assign({ fields: 'lite', limit: 19 }, m.type ? { type: m.type } : {})).then(r => $('#recGrid').innerHTML = r.data.filter(x => x.slug !== s).slice(0, 18).map(x => card(x)).join('')).catch(() => $('#recGrid').textContent = 'Không tải được đề xuất.');
+        }
+        catch (e) {
+            $('#detailRoot').innerHTML = `<div class="notice" style="margin-top:100px">Không tải được chi tiết phim: ${esc(e.message)}</div>`;
+        }
+    }
+    // Dán shortname Disqus của bạn vào giữa hai dấu nháy bên dưới
+    const DISQUS = '';
+
+    function reactions(slug) {
+        const items = [['👍', 'Thích'], ['😆', 'Vui'], ['😍', 'Yêu'], ['😮', 'Bất ngờ'], ['😠', 'Giận'], ['😢', 'Buồn']], k = 'react:' + slug;
+        const paint = () => {
+            const v = load(k), mine = typeof v === 'number' ? v : -1;
+            $('#reacts').innerHTML = `<h2>Bạn nghĩ gì về phim này?</h2><div>${items.map((x, i) => `<button data-r="${i}" class="${i === mine ? 'on' : ''}" aria-pressed="${i === mine}"><i>${x[0]}</i>${x[1]}<b>${i === mine ? 1 : 0}</b></button>`).join('')}</div>`;
+            $('#reacts').querySelectorAll('button').forEach(b => b.onclick = () => {
+                const i = Number(b.dataset.r);
+                save(k, i === mine ? -1 : i);
+                paint();
+            });
+        };
+        paint();
+    }
+
+    function loadComments(slug, title) {
+        const box = $('#comments');
+        if (!DISQUS) {
+            box.innerHTML = '<div class="cmt-off">Bình luận chưa được bật.</div>';
+            return;
+        }
+        box.innerHTML = '<div id="disqus_thread"></div>';
+        const url = location.origin + '/?xem=' + encodeURIComponent(slug);
+        window.disqus_config = function () {
+            this.page.identifier = slug;
+            this.page.url = url;
+            this.page.title = title;
+        };
+        const sc = document.createElement('script');
+        sc.src = 'https://' + DISQUS + '.disqus.com/embed.js';
+        sc.setAttribute('data-timestamp', Date.now());
+        document.body.appendChild(sc);
+    }
+
+    async function loadWatch(s, n) {
+        openView('detail');
+        try {
+            const d = await get('detail', { slug: s });
+            const m = d.data.movie, eps = d.data.episodes || [];
+            if (!eps.length)
+                throw Error('Phim chưa có tập.');
+            let cur = eps[n] ? n : 0;
+            const key = e => [e.server_name, e.language].filter(Boolean).join(' - ') || 'Máy chủ 1', servers = [...new Set(eps.map(key))];
+            const list = () => eps.map((e, i) => i).filter(i => key(eps[i]) === key(eps[cur])), label = i => eps[i].episode_name || 'Tập ' + (i + 1);
+            const score = Number(m.tmdb && m.tmdb.vote_average || 0), cast = names(m.actor);
+            $('#detailRoot').innerHTML = `<div class="wrap watch"><div class="w-main"><div id="playerBox" class="player"></div>
+ <div class="w-bar"><button id="favBtn"></button><button id="shareBtn"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10l7 3 3 7zM10 13l5-5"></path></svg> <span>Chia sẻ</span></button><span></span><button id="prevBtn">⏮ Tập trước</button><b id="count"></b><button id="nextBtn">Tập sau ⏭</button><span></span><button id="reloadBtn">↻ Tải lại</button><button id="lampBtn">Tắt đèn</button><button id="fullBtn">⛶ Toàn màn hình</button></div></div>
+ <aside class="w-eps"><h3>${esc(name(m))}</h3><div class="tabs"><button class="on" data-tab="w1">Tập phim</button><button data-tab="w2">Máy chủ</button></div>
+ <div id="w1"><div class="episodes" id="grid"></div></div><div id="w2" hidden><div class="episodes">${servers.map((x, i) => `<button class="ep" data-server="${i}">${esc(x)}</button>`).join('')}</div></div>
+ <label class="sandbox"><input type="checkbox" id="sandbox"/> Chặn quảng cáo (sandbox)<small>Nếu phim không chạy thì tắt mục này.</small></label></aside>
+ <div class="w-info"><h1 id="wTitle"></h1>${score ? `<p class="score">★ ${score.toFixed(1)}</p>` : ''}
+ <div class="chips">${[m.quality, m.lang || m.lang_key, m.year, ...names(m.category)].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+ <p class="dt-desc" id="desc">${esc(plain(m.content) || 'Chưa có mô tả.')}</p><button class="more-btn" id="descBtn">Xem thêm</button>
+ ${cast.length ? `<h2>Diễn viên</h2><div class="cast">${cast.map(x => `<div><i>${esc(x.charAt(0))}</i>${esc(x)}</div>`).join('')}</div>` : ''}
+ <h2>Đề xuất cho bạn</h2><div class="rec" id="recGrid">Đang tải...</div><div id="reacts"></div><h2>Bình luận</h2><div id="comments"></div></div>
+ <aside class="w-top"><h2>Top 10 xem nhiều</h2><div id="topList">Đang tải...</div></aside></div>`;
+            const isFav = () => load('fav').some(x => x.slug === s), paint = () => $('#favBtn').innerHTML = isFav() ? '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20C6 16.500 3 13.500 3 9.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1M14 17l2.500 2.500L21 15"></path></svg> Đã lưu' : '<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20C6 16.500 3 13.500 3 9.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1M17.500 13v7M14 16.500h7"></path></svg> Xem sau';
+            paint();
+            $('#favBtn').onclick = () => {
+                const rest = load('fav').filter(x => x.slug !== s);
+                save('fav', isFav() ? rest : [pick(Object.assign({}, m, { slug: s })), ...rest]);
+                paint();
+            };
+            $('#shareBtn').onclick = async (e) => {
+                const t = e.currentTarget.querySelector('span');
+                try {
+                    if (navigator.share)
+                        await navigator.share({ title: name(m), url: location.href });
+                    else {
+                        await navigator.clipboard.writeText(location.href);
+                        t.textContent = 'Đã sao chép link';
+                    }
+                }
+                catch (x) {
+                }
+            };
+            $('#descBtn').onclick = e => e.target.textContent = $('#desc').classList.toggle('open') ? 'Thu gọn' : 'Xem thêm';
+            const play = i => {
+                cur = i;
+                const l = list(), at = l.indexOf(i);
+                playSource(eps[i]);
+                $('#grid').innerHTML = l.map(j => `<button class="ep${j === i ? ' active' : ''}" data-ep="${j}">${esc(label(j).replace(/^Tập\s*/i, ''))}</button>`).join('');
+                $('#count').textContent = (at + 1) + ' / ' + l.length;
+                $('#prevBtn').disabled = !at;
+                $('#nextBtn').disabled = at === l.length - 1;
+                $('#wTitle').textContent = name(m) + ' › ' + label(i);
+                document.querySelectorAll('[data-server]').forEach(b => b.classList.toggle('active', servers[b.dataset.server] === key(eps[i])));
+                history.replaceState(null, '', '?xem=' + encodeURIComponent(s) + '&tap=' + i);
+                save('history', [Object.assign(pick(m), { slug: s, ep: i }), ...load('history').filter(x => x.slug !== s)].slice(0, 40));
+            };
+            const step = k => {
+                const l = list(), i = l[l.indexOf(cur) + k];
+                if (i !== undefined)
+                    play(i);
+            };
+            $('#prevBtn').onclick = () => step(-1);
+            $('#nextBtn').onclick = () => step(1);
+            $('#reloadBtn').onclick = () => play(cur);
+            $('#grid').onclick = e => {
+                const b = e.target.closest('[data-ep]');
+                if (b)
+                    play(Number(b.dataset.ep));
+            };
+            document.querySelectorAll('[data-server]').forEach(b => b.onclick = () => {
+                const same = eps.map((e, i) => i).filter(i => key(eps[i]) === servers[b.dataset.server]);
+                play(same.find(i => label(i) === label(cur)) ?? same[0]);
+            });
+            document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => document.querySelectorAll('[data-tab]').forEach(x => {
+                x.classList.toggle('on', x === b);
+                $('#' + x.dataset.tab).hidden = x !== b;
+            }));
+            $('#sandbox').checked = load('sandbox') === true;
+            $('#sandbox').onchange = e => {
+                save('sandbox', e.target.checked);
+                play(cur);
+            };
+            $('#lampBtn').onclick = e => e.target.textContent = document.body.classList.toggle('lamp') ? 'Bật đèn' : 'Tắt đèn';
+            $('#fullBtn').onclick = () => {
+                const p = $('#playerBox');
+                if (p.requestFullscreen)
+                    p.requestFullscreen();
+            };
+            play(cur);
+            reactions(s);
+            loadComments(s, name(m));
+            get('list', Object.assign({ fields: 'lite', limit: 13 }, m.type ? { type: m.type } : {})).then(r => $('#recGrid').innerHTML = r.data.filter(x => x.slug !== s).slice(0, 12).map(x => card(x)).join('')).catch(() => $('#recGrid').textContent = 'Không tải được đề xuất.');
+            get('list', { fields: 'lite', sort: 'view', limit: 10 }).then(r => $('#topList').innerHTML = r.data.slice(0, 10).map((x, i) => `<a class="top-item" href="?xem=${encodeURIComponent(x.slug || '')}"><b>${i + 1}</b><img loading="lazy" src="${esc(img(x))}" alt=""/><div>${esc(name(x))}<small>${esc([x.quality, x.year].filter(Boolean).join(' - '))}</small></div></a>`).join('')).catch(() => $('#topList').textContent = 'Không tải được.');
+        }
+        catch (e) {
+            $('#detailRoot').innerHTML = `<div class="wrap"><div class="notice">Không xem được phim: ${esc(e.message)}</div></div>`;
+        }
+    }
+    let query = {}, page = 1;
+
+    async function loadList() {
+        const g = $('#listingGrid'), more = $('#moreBtn');
+        more.style.display = 'none';
+        if (page === 1)
+            g.innerHTML = '<div class="loading">Đang tải...</div>';
+        try {
+            const d = await get('list', Object.assign({ fields: 'lite', limit: 24, page }, query));
+            if (page === 1)
+                g.innerHTML = '';
+            g.insertAdjacentHTML('beforeend', d.data.map(m => card(m)).join(''));
+            if (!d.pagination.total)
+                g.innerHTML = '<div class="empty">Không tìm thấy phim phù hợp.</div>';
+            more.style.display = page < d.pagination.total_pages ? 'inline-block' : 'none';
+        }
+        catch (e) {
+            g.innerHTML = `<div class="notice">Không tải được danh sách: ${esc(e.message)}</div>`;
+        }
+    }
+
+    function showList(title, q) {
+        openView('list');
+        $('#listingTitle').textContent = title;
+        query = q;
+        page = 1;
+        loadList();
+    }
+    $('#moreBtn').addEventListener('click', () => {
+        page++;
+        loadList();
+    });
+    $('#menuBtn').addEventListener('click', () => $('#mainNav').classList.toggle('open'));
+    document.addEventListener('click', e => {
+        const b = e.target.closest('[data-scroll]');
+        if (b) {
+            const el = $('#track-' + b.dataset.scroll);
+            if (el)
+                el.scrollBy({ left: Number(b.dataset.dir) * el.clientWidth * .85, behavior: 'smooth' });
+        }
+    });
+    $('#searchForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const q = $('#searchInput').value.trim();
+        if (q)
+            location.href = '/?q=' + encodeURIComponent(q);
+    });
+    const P = new URLSearchParams(location.search), titles = { series: 'Phim bộ', single: 'Phim lẻ', hoathinh: 'Hoạt hình', all: 'Phim mới', 'han-quoc': 'Phim Hàn Quốc', 'trung-quoc': 'Phim Trung Quốc', 'au-my': 'Phim Âu Mỹ', 'nhat-ban': 'Phim Nhật Bản', 'thai-lan': 'Phim Thái Lan' };
+    const bar = $('.topbar'), solid = () => bar.classList.toggle('solid', scrollY > 40);
+    addEventListener('scroll', solid, { passive: true });
+    solid();
+    if (load('light') === true)
+        document.body.classList.add('light');
+    $('#themeBtn').onclick = () => save('light', document.body.classList.toggle('light'));
+    $('#homeView .hero').insertAdjacentHTML('beforeend', '<div class="hero-nav"><button class="arrow" data-step="-1">‹</button><button class="arrow" data-step="1">›</button></div>');
+    document.addEventListener('click', e => {
+        if (!slides.length)
+            return;
+        const a = e.target.closest('[data-step]'), d = e.target.closest('[data-slide]');
+        if (a)
+            show(heroIndex + Number(a.dataset.step));
+        if (d)
+            show(Number(d.dataset.slide));
+    });
+    const INFO = { about: ['Về chúng tôi', 'NguonPhimChill là trang tổng hợp phim, giúp bạn tìm và theo dõi phim bộ, phim lẻ và hoạt hình.'],
+        privacy: ['Chính sách bảo mật', 'Lịch sử xem, phim xem sau, biểu cảm và cài đặt giao diện được lưu trên trình duyệt của bạn. Bạn có thể xóa chúng bằng cách xóa dữ liệu trình duyệt. Trang tải dữ liệu phim qua Google Apps Script và phát video bằng trình phát của bên thứ ba; các dịch vụ này, cùng Blogger và Disqus (nếu được bật), có thể thu thập dữ liệu theo chính sách riêng của họ.'],
+        disclaimer: ['Tuyên bố miễn trách nhiệm', 'Video được phát từ nguồn của bên thứ ba. Chủ sở hữu bản quyền muốn yêu cầu gỡ nội dung vui lòng liên hệ quản trị viên, chúng tôi sẽ xem xét và xử lý.'] };
+    $('#topBtn').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+    // Dán link tải ứng dụng (APK hoặc cửa hàng) vào giữa hai dấu nháy
+    const APP_LINK = '';
+    if (slug())
+        document.body.classList.add('film');
+    $('#backBtn').onclick = () => {
+        if (document.referrer.startsWith(location.origin + '/') && history.length > 1)
+            history.back();
+        else
+            location.href = '/';
+    };
+    $('#appBtn').onclick = () => {
+        if (APP_LINK)
+            window.open(APP_LINK, '_blank', 'noopener');
+        else
+            alert('Để cài trang này lên điện thoại: mở menu trình duyệt và chọn "Thêm vào màn hình chính".');
+    };
+    if (INFO[P.get('info')]) {
+        const x = INFO[P.get('info')];
+        openView('list');
+        $('#listingTitle').textContent = x[0];
+        $('#listingGrid').innerHTML = `<p class="info">${esc(x[1])}</p>`;
+    }
+    else if (slug() && P.has('tap'))
+        loadWatch(slug(), Number(P.get('tap')));
+    else if (slug())
+        loadDetail(slug());
+    else if (P.get('my')) {
+        const fav = P.get('my') === 'fav', a = load(fav ? 'fav' : 'history');
+        openView('list');
+        $('#listingTitle').textContent = fav ? 'Phim xem sau' : 'Lịch sử xem';
+        $('#listingGrid').innerHTML = a.map(m => card(m)).join('') || '<div class="empty">Chưa có phim nào. Hãy mở một phim để bắt đầu.</div>';
+    }
+    else if (P.get('q'))
+        showList('Kết quả: ' + P.get('q'), { keyword: P.get('q') });
+    else if (P.get('type'))
+        showList(titles[P.get('type')] || 'Phim', P.get('type') === 'all' ? {} : { type: P.get('type') });
+    else if (P.get('country'))
+        showList(titles[P.get('country')] || 'Phim theo quốc gia', { country: P.get('country') });
+    else {
+        document.body.classList.add('home');
+        openView('home');
+        loadHome();
+    }
+})();
+//]]></script>
+</body></html>
